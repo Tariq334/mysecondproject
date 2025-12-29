@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Employee Information</title>
+<style>
+    * {
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+    }
+    body {
+        background-color: #444;
+        font-family: 'Times New Roman', Times, serif;
+        padding: 20px;
+    }
+    h2 {
+        text-align: center;
+        color: white;
+    }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed; /* این خط باعث می‌شود ستون‌ها هم‌اندازه شوند */
+        margin-top: 20px;
+    }
+    colgroup col:nth-child(1) { width: 20%; } /* Name */
+    colgroup col:nth-child(2) { width: 20%; } /* Lname */
+    colgroup col:nth-child(3) { width: 10%; } /* Age */
+    colgroup col:nth-child(4) { width: 15%; } /* Salary */
+    colgroup col:nth-child(5) { width: 15%; } /* Discount */
+    colgroup col:nth-child(6) { width: 20%; } /* Net Salary */
+
+    th, td {
+        border: 1px solid gold;
+        text-align: center;
+        vertical-align: middle; /* محتوا وسط سلول قرار گیرد */
+        overflow: hidden; /* جلوگیری از بزرگ شدن غیرعادی سلول */
+        background: #f5f5f5;
+    }
+    input {
+        width: 100%;
+        padding: 8px;
+        text-align: center;
+        height: 40px;
+        outline: none;
+    }
+    button {
+        display: block;
+        margin: 20px auto;
+        padding: 10px 20px;
+        font-size: xx-large;
+        background: goldenrod;
+        cursor: pointer;
+    }
+</style>
+</head>
+<body>
+<h2>Employee Information</h2>
+<table>
+    <colgroup>
+        <col>
+        <col>
+        <col>
+        <col>
+        <col>
+        <col>
+    </colgroup>
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Lname</th>
+            <th>Age</th>
+            <th>Salary</th>
+            <th>Discount</th>
+            <th>Net Salary</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><input type="text" id="name"></td>
+            <td><input type="text" id="lname"></td>
+            <td><input type="number" id="age"></td>
+            <td><input type="number" id="salary"></td>
+            <td id="discount"></td>
+            <td id="netsalary"></td>
+        </tr>
+    </tbody>
+</table>
+<button onclick="calculate()">Calculate</button>
+
+<script>
+function calculate(){
+    const salaryInput = document.getElementById('salary').value;
+    const salary = Number(salaryInput);
+
+    if (!salary || salary <= 0){
+        alert("Please enter a valid number for salary");
+        return;
+    }
+
+    const discount = salary * 0.10;
+    const netSalary = salary - discount;
+
+    document.getElementById('discount').innerText = discount.toLocaleString();
+    document.getElementById('netsalary').innerText = netSalary.toLocaleString();
+}
+</script>
+</body>
+</html>

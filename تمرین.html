@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تمرین های داده شده از سمت شرکت </title>
+    <style>
+        *{
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+        body{
+            background-color: #333333;
+            margin: 20px;
+        }
+        div, h1{
+            text-align: center;
+            font-family: 'Times New Roman', Times, serif;
+        }
+        .first{
+            width: 300px;
+            height: 300px;
+            background-color: #909089;
+            position: relative;
+            margin: auto;
+        }
+        .second{
+            width: 150px;
+            height: 150px;
+            background-color: bisque;
+            color: gold;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        .parents{
+            margin: auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 20px;
+            background-color: palegoldenrod;
+            color: white;
+            width: 300px;
+            height: 300px;
+        }
+        .child{
+            width: 150px;
+            height: 150px;
+            background-color: chocolate;
+            color: black;
+            justify-content: baseline;
+        }
+        h2{
+            text-align: center;
+            color: white;
+            font-family: 'Times New Roman', Times, serif;
+            margin: 20px;
+        }
+        #myparagraph{
+            text-align: center;
+            font-family: 'Times New Roman', Times, serif;
+            color: white;
+            margin-top: 20px;
+        }
+
+    </style>
+</head>
+<body>
+    <h2>Creating and seting a div in the midle of page with the native CSS</h2>
+    <div class="first">
+        <h1>Welcome</h1>
+        <div class="second">
+            in the name of kind god.
+        </div>
+    </div>
+    <h2>Creating and seting a div in the midle of page with the flexbox method in CSS</h2>
+    <div class="parents">
+        <div class="child">
+            child
+        </div>
+    </div>
+    <p id="myparagraph">in the name of kind god</p>
+
+<script>
+   window.onload = function(){  
+        let p = document.getElementById("myparagraph");
+        let size = 16;
+        let maxsize = 40;
+        let duration = 10000;
+        let stepTime = duration / (maxsize - size);
+        let interval = setInterval(function(){
+            if (size >= maxsize){
+                clearInterval(interval);
+            }else{
+                size++;
+                p.style.fontSize = size + "px";
+            }
+        }, stepTime);
+   }
+</script>
+
+</body>
+</html>

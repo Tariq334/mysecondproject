@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Grade Input System</title>
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: linear-gradient(to right, #333, #555);
+            font-family: 'Times New Roman', Times, serif;
+            text-align: center;
+            padding-top: 50px;
+            color: white;
+            direction: rtl;
+        }
+        .input-group {
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        label {
+            display: inline-block;
+            width: 150px;
+            text-align: right;
+            margin-right: 15px;
+            font-size: large;
+        }
+        input[type="text"], input[type="tel"] {
+            padding: 10px;
+            border: 1px solid #777;
+            border-radius: 5px;
+            background-color: #444;
+            color: white;
+            width: 300px;
+            font-size: medium;
+            text-align: right; /* برای ورود متن فارسی */
+        }
+        button {
+            background-color: #007bff; /* آبی */
+            color: white;
+            padding: 15px 32px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 16px;
+            margin: 10px 2px;
+            cursor: pointer;
+            border: none;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+        button:hover {
+            background-color: #0056b3;
+            transform: scale(1.05);
+        }
+        #result-box {
+            margin-top: 30px;
+            font-size: 1.2rem;
+            line-height: 1.6;
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            display: inline-block;
+            min-width: 450px;
+            text-align: right;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="input-group">
+        <label for="firstName">نام شاگرد:</label>
+        <input type="text" id="firstName" placeholder="مثلاً: علی">
+    </div>
+
+    <div class="input-group">
+        <label for="lastName">نام فامیلی:</label>
+        <input type="text" id="lastName" placeholder="مثلاً: رضایی">
+    </div>
+
+    <div class="input-group">
+        <label for="phone">شماره تماس:</label>
+        <input type="tel" id="phone" placeholder="مثلاً: 09123456789">
+    </div>
+
+    <div class="input-group">
+        <label for="scores">نمرات (جدا شده با کاما):</label>
+        <input type="text" id="scores" placeholder="مثلاً: 85, 92, 78" required>
+    </div>
+
+    <button id="show-info-btn">محاسبه و نمایش اطلاعات</button>
+
+    <div id="result-box">
+        <p style="text-align: center;">اطلاعات شاگرد پس از کلیک نمایش داده می‌شود.</p>
+    </div>
+
+    <script>
+        // تابع محاسبه میانگین نمرات (بدون تغییر)
+        function calculateAverage(scoresArray) {
+            if (scoresArray.length === 0) return 0;
+            const sum = scoresArray.reduce((acc, score) => acc + score, 0);
+            return sum / scoresArray.length;
+        }
+
+        // تابع تعیین گرید (بدون تغییر)
+        function getGrade(average) {
+            if (average >= 90) return "A (عالی)";
+            else if (average >= 80) return "B (بسیار خوب)";
+            else if (average >= 70) return "C (خوب)";
+            else if (average >= 60) return "D (قابل قبول)";
+            else return "F (نیاز به تلاش بیشتر)";
+        }
+
+        // رویداد کلیک دکمه
+        document.getElementById('show-info-btn').addEventListener('click', function() {
+            
+            // 1. خواندن مقادیر از فیلدهای ورودی
+            const firstName = document.getElementById('firstName').value.trim();
+            const lastName = document.getElementById('lastName').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const scoresInput = document.getElementById('scores').value.trim();
+
+            const resultBox = document.getElementById('result-box');
+
+            // 2. اعتبارسنجی اولیه
+            if (!scoresInput) {
+                resultBox.innerHTML = '<span style="color: red;">خطا: لطفاً نمرات را وارد کنید.</span>';
+                return;
+            }
+
+            // 3. پردازش نمرات: تبدیل رشته کاما-جدا شده به آرایه اعداد
+            const scoresArray = scoresInput
+                .split(',')
+                .map(score => parseFloat(score.trim())) // تبدیل به عدد
+                .filter(score => !isNaN(score) && score >= 0 && score <= 100); // حذف ورودی‌های نامعتبر
+
+            if (scoresArray.length === 0) {
+                resultBox.innerHTML = '<span style="color: red;">خطا: فرمت نمرات صحیح نیست یا نمره معتبری وارد نشده است.</span>';
+                return;
+            }
+
+            // 4. محاسبه
+            const averageScore = calculateAverage(scoresArray);
+            const grade = getGrade(averageScore);
+
+            // 5. ساخت متن خروجی
+            const outputText = `
+                <div style="font-weight: bold; font-size: 1.3em; margin-bottom: 15px;">نتیجه برای شاگرد: ${firstName} ${lastName}</div>
+                <hr style="border-color: #777;">
+                <strong>نام کامل:</strong> ${firstName || "نام وارد نشده"} ${lastName || "نام فامیلی وارد نشده"} <br>
+                <strong>شماره تماس:</strong> ${phone || "وارد نشده"} <br>
+                <strong>نمرات گرفته شده:</strong> ${scoresArray.join("، ")} <br>
+                <strong>میانگین نمرات:</strong> ${averageScore.toFixed(1)} <br>
+                <hr style="margin: 10px 0; border-color: #777;">
+                <strong>گرید نهایی:</strong> <span style="color: gold; font-size: 1.5em; direction: rtl;">${grade}</span>
+            `;
+
+            // 6. نمایش اطلاعات
+            resultBox.innerHTML = outputText;
+        });
+
+    </script>
+</body>
+</html>
