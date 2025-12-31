@@ -1,0 +1,7 @@
+@font-face{
+    font-family: 'Sofia';
+    src: url('fonts/Sofia-Regular.ttf') format('truetype');
+}
+h2{
+    font-family: 'Sofia', 'Times New Roman', Times, serif;
+}
